@@ -54,6 +54,7 @@ public class Home_Page {
     By Button_ProceedToCheckout = By.xpath("//a[normalize-space()='Proceed To Checkout']");
     By Lable_ShoppingCart = By.className("active");
     By Lable_Subscription_BottomTheHomePage = By.xpath("//h2[normalize-space()='Subscription']");
+    By Lable_TC_tcpage = By.xpath("////b[normalize-space()='Test Cases']");
 
 
 
