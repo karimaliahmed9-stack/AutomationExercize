@@ -55,6 +55,7 @@ public class Home_Page {
     By Lable_ShoppingCart = By.className("active");
     By Lable_Subscription_BottomTheHomePage = By.xpath("//h2[normalize-space()='Subscription']");
     By Lable_TC_tcpage = By.xpath("////b[normalize-space()='Test Cases']");
+    By Lable_API_apipage = By.xpath("//b[normalize-space()='APIs List for practice']");
 
 
 
