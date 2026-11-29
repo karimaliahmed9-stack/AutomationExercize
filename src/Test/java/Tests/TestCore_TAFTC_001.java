@@ -2,7 +2,7 @@ package Tests;
 
 import ConfigureTest.BaseTest;
 import Core.DriverManager.GUIDriver;
-import Core.Pages.TestForCore_TAFPage;
+import Core.Pages.Home_Page;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -22,7 +22,7 @@ public class TestCore_TAFTC_001 extends BaseTest {
     @BeforeMethod
     public void Setup() {
         driver = new GUIDriver();
-        new TestForCore_TAFPage(driver).Navigation();
+        new Home_Page(driver);
 
     }
 
