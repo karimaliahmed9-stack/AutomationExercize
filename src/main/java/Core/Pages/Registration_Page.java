@@ -30,7 +30,8 @@ public class Registration_Page {
     By Zipcode_Register_Form = By.id("zipcode");
     By MobileNumber_Register_Form = By.id("mobile_number");
     By Button_CreateAccount_Register_Form = By.xpath("//button[@data-qa='create-account']");
-
+    By Message_AccountCreated = By.xpath("//h2[@data-qa='account-created']");
+    By Button_Continue = By.xpath("//a[@data-qa='continue-button']");
     //Actions
 
     @Step("Click on Gender MR Radio Button")
