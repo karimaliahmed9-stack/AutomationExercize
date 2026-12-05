@@ -47,6 +47,28 @@ public class ElementActions {
     }
 
 
+    public String GetValidationMessage(By locator) {
+        try {
+            LogManager.Info("Getting browser validation message for: " + locator);
+
+            WebElement element = FindElement(locator);
+
+            String validationMessage = element.getDomProperty("validationMessage");
+
+            LogManager.Info("Browser validation message retrieved successfully: " + validationMessage);
+
+            return validationMessage;
+
+        } catch (Exception e) {
+            LogManager.Error("Failed to get browser validation message for: " + locator + " | Error: " + e.getMessage());
+
+            throw new RuntimeException(
+                    "Failed to get validation message for: " + locator, e
+            );
+        }
+    }
+
+
     public void JavaScriptClick(By locator) {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].click();", FindElement(locator));

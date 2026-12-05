@@ -36,9 +36,9 @@ public class Signup_Login_Page {
     }
 
     @Step("Enter Email For Signup User ")
-    public Signup_Login_Page EnterEmailForSignupUser(String Email) {
+    public Registration_Page EnterEmailForSignupUser(String Email) {
         driver.elementActions().SendKey(Email_For_Signup_Form, Email);
-        return this;
+        return new Registration_Page(driver);
     }
 
     @Step("Click on Signup Button")
@@ -68,6 +68,7 @@ public class Signup_Login_Page {
 
     //Validations
 
+
     @Step("Validate Error Message For Login Form")
     public Signup_Login_Page ValidateErrorMessageForLoginForm(String ExpectedErrorMessage) {
         String ActualErrorMessage = driver.elementActions().GetText(Error_Message_Login_Form);
@@ -79,6 +80,34 @@ public class Signup_Login_Page {
     public Signup_Login_Page ValidateErrorMessageForSignupForm(String ExpectedErrorMessage) {
         String ActualErrorMessage = driver.elementActions().GetText(Error_Message_Signup_Form);
         driver.hardAssert().assertEquals(ActualErrorMessage, ExpectedErrorMessage, "Error Message For Signup is Invalid");
+        return this;
+    }
+
+    @Step("Validate Popup Appear when Email Field leave Empty For Login ")
+    public Signup_Login_Page ValidatePopupAppearWhenEmailLoginFieldLeaveEmpty() {
+        String ActualPopupMessage = driver.elementActions().GetValidationMessage(Email_For_Signup_Form);
+        driver.hardAssert().assertFalse(ActualPopupMessage != null && !ActualPopupMessage.isEmpty(), "Browser validation message was not triggered! ");
+        return this;
+    }
+
+    @Step("Validate Popup Appear when Password Field leave Empty For Login ")
+    public Signup_Login_Page ValidatePopupAppearWhenPassFieldLeaveEmpty() {
+        String ActualPopupMessage = driver.elementActions().GetValidationMessage(Pass_For_Login_Form);
+        driver.hardAssert().assertFalse(ActualPopupMessage != null && !ActualPopupMessage.isEmpty(), "Browser validation message was not triggered! ");
+        return this;
+    }
+
+    @Step("Validate Popup Appear when Email Field leave Empty For Signup ")
+    public Signup_Login_Page ValidatePopupAppearWhenEmailSignupFieldLeaveEmpty() {
+        String ActualPopupMessage = driver.elementActions().GetValidationMessage(Email_For_Signup_Form);
+        driver.hardAssert().assertFalse(ActualPopupMessage != null && !ActualPopupMessage.isEmpty(), "Browser validation message was not triggered! ");
+        return this;
+    }
+
+    @Step("Validate Popup Appear when Name Field leave Empty For Signup  ")
+    public Signup_Login_Page ValidatePopupAppearWhenNameSignupFieldLeaveEmpty() {
+        String ActualPopupMessage = driver.elementActions().GetValidationMessage(Name_For_Signup_Form);
+        driver.hardAssert().assertFalse(ActualPopupMessage != null && !ActualPopupMessage.isEmpty(), "Browser validation message was not triggered! ");
         return this;
     }
 

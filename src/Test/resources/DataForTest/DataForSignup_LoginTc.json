@@ -1,8 +1,22 @@
 {
-  "NameForSignupForm": "",
-  "EmailForSignupForm": "",
-  "EmailForLoginForm": "",
-  "PassForLoginForm": "",
-  "ErrorMessageForLoginForm": "",
-  "ErrorMessageForSignupForm": ""
+  "InvalidSignup": {
+    "InvalidNameForSignupForm": "",
+    "InvalidEmailForSignupForm": ""
+  },
+  "ValidSignup": {
+    "NameForSignupForm": "",
+    "EmailForSignupForm": ""
+  },
+  "InvalidLogin": {
+    "InvalidEmailForLoginForm": "",
+    "InvalidPassForLoginForm": ""
+  },
+  "ValidLogin": {
+    "EmailForLoginForm": "",
+    "PassForLoginForm": ""
+  },
+  "ErrorMessages": {
+    "ErrorMessageForLoginForm": "",
+    "ErrorMessageForSignupForm": ""
+  }
 }

@@ -21,68 +21,103 @@ public class Home_Page {
     By TC = By.linkText(" Test Cases");
     By Button_DeleteAccount = By.linkText(" Delete Account");
     By Button_Logout = By.linkText(" Logout");
-    By Button_AddToCart_ForAllProduct = By.xpath("//a [@data-product-id]");
     By Lable_Subscription_BottomTheHomePage = By.xpath("//h2[normalize-space()='Subscription']");
 
-    //Action on Locator
+    By UserLoggedIn = By.xpath("//a[contains(.,'Logged in as')]/b");
+
+
+    By Lable_DeletedAccount = By.xpath("//b[normalize-space()='Account Deleted!']");
+    By Button_Continue = By.xpath("//a[@data-qa='continue-button']");
+
+
+    //ActionS
+
 
     @Step("Click on Button Signup-login")
     public Signup_Login_Page ClickOnSignup_Login_Button() {
         driver.elementActions().Click(Signup_Login);
-        /// /TODO
         return new Signup_Login_Page(driver);
     }
 
     @Step("Click on Button Logout")
-    public Home_Page ClickOnLogoutButton() {
-        /// /TODO
+    public Signup_Login_Page ClickOnLogoutButton() {
+        driver.elementActions().Click(Button_Logout);
 
-        return this;
+        return new Signup_Login_Page(driver);
     }
 
     @Step("Click on Button Delete Account")
     public Home_Page ClickOnDeleteAccountButton() {
-        /// /TODO
+        driver.elementActions().Click(Button_DeleteAccount);
 
         return this;
     }
 
     @Step("Click on Button ContactUs")
     public ContactUs_Page ClickOnContactUsButton() {
-        /// /TODO
+        driver.elementActions().Click(ContactUS);
 
         return new ContactUs_Page(driver);
     }
 
     @Step("Click on Button Cart ")
     public Cart_Page ClickOnCartButton() {
-        /// /TODO
+        driver.elementActions().Click(Cart);
 
         return new Cart_Page(driver);
     }
 
     @Step("Click on Button Products ")
     public Product_Page ClickOnProductsButton() {
-        /// /TODO
+        driver.elementActions().Click(Products);
 
         return new Product_Page(driver);
     }
 
     @Step("Click on Button Api ")
     public API_Page ClickOnApiButton() {
-        /// /TODO
+        driver.elementActions().Click(Api);
 
         return new API_Page(driver);
     }
 
     @Step("Click on Button Test Cases ")
     public Test_Case_Page ClickOnTestCasesButton() {
-        /// /TODO
+        driver.elementActions().Click(TC);
 
         return new Test_Case_Page(driver);
     }
 
+    @Step("Click on Button Continue ")
+    public Home_Page ClickOnContinueButton() {
+        driver.elementActions().Click(Button_Continue);
+        return this;
+    }
+
+
     //Validations
+
+
+    @Step("Validate Logged in User")
+    public Home_Page ValidateLoggedInUser(String username) {
+        String ActualLoggedInUser = driver.elementActions().GetText(UserLoggedIn);
+        driver.hardAssert().assertTrue(ActualLoggedInUser.equals(username), "User Not Matched  !!!");
+        return this;
+    }
+
+    @Step("Validate Deleted Account")
+    public Home_Page ValidateDeletedAccount(String ExpectedDeletedAccount) {
+        String ActualDeletedAccount = driver.elementActions().GetText(Lable_DeletedAccount);
+        driver.hardAssert().assertTrue(ActualDeletedAccount.equals(ExpectedDeletedAccount), "Deleted Account Invalid !!!");
+        return this;
+    }
+
+    @Step("Validate Subscription Label at Bottom of Home Page")
+    public Home_Page ValidateSubscriptionLabelAtBottomOfHomePage(String Expected) {
+        String Actual = driver.elementActions().GetText(Lable_Subscription_BottomTheHomePage);
+        driver.hardAssert().assertEquals(Actual, Expected, "Subscription Label is not displayed at the bottom of the Home Page!!!");
+        return this;
+    }
 
 
 }
